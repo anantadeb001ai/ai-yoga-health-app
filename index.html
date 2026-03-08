@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Yoga Health - AI-Powered Wellness Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'sans': ['Inter', 'sans-serif'],
+            'display': ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            dark: {
+              900: '#0a0a0f',
+              800: '#12121a',
+              700: '#1a1a25',
+              600: '#252535',
+            },
+            neon: {
+              cyan: '#00f5d4',
+              purple: '#a855f7',
+              pink: '#f472b6',
+              green: '#4ade80',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: white;
+    }
+    
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #00f5d4 0%, #a855f7 50%, #f472b6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(135deg, #00f5d4, #a855f7, #f472b6);
+      padding: 2px;
+      border-radius: 1rem;
+    }
+    
+    .gradient-border-inner {
+      background: #12121a;
+      border-radius: calc(1rem - 2px);
+    }
+    
+    .glass {
+      backdrop-filter: blur(20px);
+      background: rgba(18, 18, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .glow-cyan { box-shadow: 0 0 30px rgba(0, 245, 212, 0.3); }
+    .glow-purple { box-shadow: 0 0 30px rgba(168, 85, 247, 0.3); }
+    .glow-green { box-shadow: 0 0 30px rgba(74, 222, 128, 0.3); }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 245, 212, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(0, 245, 212, 0.7); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes scan-line {
+      0% { top: 0; opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-delay { animation: float 6s ease-in-out infinite; animation-delay: -3s; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #00f5d4, #a855f7, #f472b6, #00f5d4);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .scan-overlay::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00f5d4, transparent);
+      animation: scan-line 2s ease-in-out infinite;
+      box-shadow: 0 0 10px #00f5d4;
+    }
+    
+    .health-ring {
+      stroke-dasharray: 440;
+      stroke-dashoffset: 66;
+      animation: ring-fill 2s ease-out forwards;
+    }
+    
+    @keyframes ring-fill {
+      from { stroke-dashoffset: 440; }
+    }
+    
+    .feature-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 245, 212, 0.15);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00f5d4, #a855f7);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f5d4, #a855f7);
+      border-radius: 4px;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00f5d4;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: particle-float 8s ease-in-out infinite;
+    }
+    
+    @keyframes particle-float {
+      0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+      25% { transform: translate(20px, -30px); opacity: 0.6; }
+      50% { transform: translate(-10px, -50px); opacity: 0.4; }
+      75% { transform: translate(-30px, -20px); opacity: 0.5; }
+    }
+  </style>
+</head>
+<body class="bg-dark-900 text-white overflow-x-hidden">
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="w-full px-6 lg:px-12 xl:px-20">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center transform group-hover:scale-110 transition-transform glow-cyan">
+            <i data-lucide="activity" class="w-5 h-5 text-dark-900"></i>
+          </div>
+          <span class="text-xl font-display font-bold">AI YOGA</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#features" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Features</a>
+          <a href="#posture" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Posture AI</a>
+          <a href="#diet" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Diet Scan</a>
+          <a href="#meditation" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Meditation</a>
+          <a href="#health" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Health Score</a>
+          <a href="#pricing" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Pricing</a>
+        </div>
+        
+        <!-- CTA -->
+        <div class="hidden lg:flex items-center gap-4">
+          <button class="text-sm text-gray-400 hover:text-white transition-colors">Log in</button>
+          <button class="bg-gradient-to-r from-neon-cyan to-neon-purple text-dark-900 font-semibold px-6 py-2.5 rounded-full hover:opacity-90 transition-opacity">
+            Start Free
+          </button>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden glass">
+      <div class="px-6 py-8 space-y-6">
+        <a href="#features" class="block text-lg text-gray-300 hover:text-white transition-colors">Features</a>
+        <a href="#posture" class="block text-lg text-gray-300 hover:text-white transition-colors">Posture AI</a>
+        <a href="#diet" class="block text-lg text-gray-300 hover:text-white transition-colors">Diet Scan</a>
+        <a href="#meditation" class="block text-lg text-gray-300 hover:text-white transition-colors">Meditation</a>
+        <a href="#health" class="block text-lg text-gray-300 hover:text-white transition-colors">Health Score</a>
+        <a href="#pricing" class="block text-lg text-gray-300 hover:text-white transition-colors">Pricing</a>
+        <div class="pt-4 space-y-3">
+          <button class="w-full py-3 border border-gray-700 rounded-full text-white">Log in</button>
+          <button class="w-full bg-gradient-to-r from-neon-cyan to-neon-purple text-dark-900 font-semibold py-3 rounded-full">Start Free</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- Background Effects -->
+    <div class="absolute inset-0">
+      <div class="absolute top-20 left-10 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-20 right-10 w-96 h-96 bg-neon-purple/10 rounded-full blur-[120px]"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-pink/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <!-- Particles -->
+    <div id="hero-particles" class="absolute inset-0 pointer-events-none"></div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20 pt-32 pb-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="space-y-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-700 border border-neon-cyan/30">
+            <span class="w-2 h-2 rounded-full bg-neon-cyan animate-pulse"></span>
+            <span class="text-sm text-neon-cyan">AI-Powered Wellness</span>
+          </div>
+          
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-bold leading-[1.1]">
+            Perfect <span class="gradient-text">Balance</span><br>
+            Zero Guesswork.
+          </h1>
+          
+          <p class="text-lg text-gray-400 max-w-lg">
+            AI-guided yoga, smart diet scanning, meditation tracking, and personalized health insights—all in one powerful app.
+          </p>
+          
+          <div class="flex flex-wrap gap-4">
+            <button class="bg-neon-green text-dark-900 font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2 animate-pulse-glow">
+              <i data-lucide="scan" class="w-5 h-5"></i>
+              Start AI Scan
+            </button>
+            <button class="px-8 py-4 rounded-full border border-gray-700 hover:border-neon-cyan hover:text-neon-cyan transition-colors flex items-center gap-2">
+              <i data-lucide="play" class="w-5 h-5"></i>
+              Watch Demo
+            </button>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex items-center gap-8 pt-4">
+            <div>
+              <p class="text-3xl font-display font-bold gradient-text">500K+</p>
+              <p class="text-sm text-gray-500">Active Users</p>
+            </div>
+            <div class="w-px h-12 bg-gray-800"></div>
+            <div>
+              <p class="text-3xl font-display font-bold gradient-text">4.9</p>
+              <p class="text-sm text-gray-500">App Store Rating</p>
+            </div>
+            <div class="w-px h-12 bg-gray-800"></div>
+            <div>
+              <p class="text-3xl font-display font-bold gradient-text">10M+</p>
+              <p class="text-sm text-gray-500">Sessions</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Content - Hero Image -->
+        <div class="relative">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img src="hero-yoga.jpg" alt="AI Yoga" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent"></div>
+            
+            <!-- Floating UI Elements -->
+            <div class="absolute top-4 left-4 glass rounded-xl px-4 py-2 flex items-center gap-2">
+              <i data-lucide="brain" class="w-4 h-4 text-neon-cyan"></i>
+              <span class="text-xs">AI Analyzing...</span>
+            </div>
+            
+            <div class="absolute bottom-4 right-4 glass rounded-xl p-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center">
+                  <i data-lucide="heart" class="w-6 h-6 text-dark-900"></i>
+                </div>
+                <div>
+                  <p class="text-2xl font-display font-bold">87</p>
+                  <p class="text-xs text-gray-400">Health Score</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Decorative Elements -->
+          <div class="absolute -top-6 -right-6 w-24 h-24 border border-neon-cyan/30 rounded-full animate-float"></div>
+          <div class="absolute -bottom-6 -left-6 w-16 h-16 bg-neon-purple/20 rounded-full blur-xl animate-float-delay"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="relative py-24 overflow-hidden">
+    <div class="w-full px-6 lg:px-12 xl:px-20">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-purple/30 text-neon-purple text-sm mb-4">Core Features</span>
+        <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">
+          Your Complete <span class="gradient-text">Wellness AI</span>
+        </h2>
+        <p class="text-gray-400">
+          Six powerful AI modules working together to transform your health journey.
+        </p>
+      </div>
+      
+      <!-- Features Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1: AI Posture -->
+        <div class="feature-card gradient-border reveal">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan/20 to-neon-cyan/5 flex items-center justify-center mb-4 border border-neon-cyan/20">
+              <i data-lucide="scan-line" class="w-7 h-7 text-neon-cyan"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">AI Posture Correction</h3>
+            <p class="text-gray-400 text-sm mb-4">Real-time body tracking with 33-point skeleton analysis. Get instant feedback like "Straighten your back" or "Raise left arm."</p>
+            <div class="flex items-center gap-2 text-neon-cyan text-sm">
+              <span>33 Points Tracked</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Feature 2: Food Scan -->
+        <div class="feature-card gradient-border reveal" style="transition-delay: 0.1s;">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-green/20 to-neon-green/5 flex items-center justify-center mb-4 border border-neon-green/20">
+              <i data-lucide="camera" class="w-7 h-7 text-neon-green"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">Smart Food Scan</h3>
+            <p class="text-gray-400 text-sm mb-4">Snap a photo of your meal. AI detects ingredients, calculates calories & macros, and suggests healthier alternatives.</p>
+            <div class="flex items-center gap-2 text-neon-green text-sm">
+              <span>Instant Analysis</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Feature 3: 3D Yoga -->
+        <div class="feature-card gradient-border reveal" style="transition-delay: 0.2s;">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple/20 to-neon-purple/5 flex items-center justify-center mb-4 border border-neon-purple/20">
+              <i data-lucide="box" class="w-7 h-7 text-neon-purple"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">3D Yoga Trainer</h3>
+            <p class="text-gray-400 text-sm mb-4">Holographic 3D instructor demonstrates poses from any angle. Follow step-by-step with voice guidance.</p>
+            <div class="flex items-center gap-2 text-neon-purple text-sm">
+              <span>360° View</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Feature 4: Meditation -->
+        <div class="feature-card gradient-border reveal" style="transition-delay: 0.3s;">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-pink/20 to-neon-pink/5 flex items-center justify-center mb-4 border border-neon-pink/20">
+              <i data-lucide="sparkles" class="w-7 h-7 text-neon-pink"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">AI Meditation</h3>
+            <p class="text-gray-400 text-sm mb-4">Personalized breathing exercises, sleep stories, and stress-relief sessions. Track your daily mindfulness streak.</p>
+            <div class="flex items-center gap-2 text-neon-pink text-sm">
+              <span>Guided Sessions</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Feature 5: Health Score -->
+        <div class="feature-card gradient-border reveal" style="transition-delay: 0.4s;">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400/20 to-yellow-400/5 flex items-center justify-center mb-4 border border-yellow-400/20">
+              <i data-lucide="gauge" class="w-7 h-7 text-yellow-400"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">Health Score</h3>
+            <p class="text-gray-400 text-sm mb-4">Daily AI-generated wellness score based on diet, yoga, meditation, posture, and activity levels.</p>
+            <div class="flex items-center gap-2 text-yellow-400 text-sm">
+              <span>0-100 Scale</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Feature 6: Live Instructors -->
+        <div class="feature-card gradient-border reveal" style="transition-delay: 0.5s;">
+          <div class="gradient-border-inner p-6 h-full">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400/20 to-orange-400/5 flex items-center justify-center mb-4 border border-orange-400/20">
+              <i data-lucide="users" class="w-7 h-7 text-orange-400"></i>
+            </div>
+            <h3 class="text-xl font-display font-semibold mb-2">Live Classes</h3>
+            <p class="text-gray-400 text-sm mb-4">Join live sessions with certified yoga instructors. Book, schedule, and practice together in real-time.</p>
+            <div class="flex items-center gap-2 text-orange-400 text-sm">
+              <span>Book Sessions</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Posture Detection Section -->
+  <section id="posture" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-1/2 right-0 w-[500px] h-[500px] bg-neon-cyan/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Image -->
+        <div class="relative reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img src="posture-correction.jpg" alt="AI Posture Detection" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-900/50 to-transparent"></div>
+          </div>
+          
+          <!-- Floating Stats -->
+          <div class="absolute -bottom-6 -right-6 glass rounded-2xl p-4 border border-neon-cyan/30">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-neon-cyan/20 flex items-center justify-center">
+                <i data-lucide="check-circle" class="w-5 h-5 text-neon-cyan"></i>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">Perfect Form</p>
+                <p class="text-xs text-gray-400">Real-time correction</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="space-y-6 reveal">
+          <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-cyan/30 text-neon-cyan text-sm">Layer 1</span>
+          
+          <h2 class="text-4xl lg:text-5xl font-display font-bold">
+            AI Posture <span class="gradient-text">Correction</span>
+          </h2>
+          
+          <p class="text-gray-400 text-lg">
+            Your personal AI yoga instructor that sees what you can't. Using advanced pose estimation, we track 33 body points to ensure perfect alignment every time.
+          </p>
+          
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-10 h-10 rounded-lg bg-neon-cyan/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="eye" class="w-5 h-5 text-neon-cyan"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-1">Real-Time Detection</h4>
+                <p class="text-sm text-gray-400">Camera analyzes your pose 30 times per second for instant feedback.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-10 h-10 rounded-lg bg-neon-purple/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="volume-2" class="w-5 h-5 text-neon-purple"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-1">Voice Guidance</h4>
+                <p class="text-sm text-gray-400">AI speaks corrections: "Straighten your spine" or "Lower your hips."</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-10 h-10 rounded-lg bg-neon-green/10 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="trending-up" class="w-5 h-5 text-neon-green"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-1">Progress Tracking</h4>
+                <p class="text-sm text-gray-400">See your posture improvement over time with detailed analytics.</p>
+              </div>
+            </div>
+          </div>
+          
+          <button class="bg-neon-cyan text-dark-900 font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
+            Try Posture Scan
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Food Scan Section -->
+  <section id="diet" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-neon-green/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div class="space-y-6 reveal order-2 lg:order-1">
+          <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-green/30 text-neon-green text-sm">Layer 2</span>
+          
+          <h2 class="text-4xl lg:text-5xl font-display font-bold">
+            Smart <span class="text-neon-green">Food Scan</span>
+          </h2>
+          
+          <p class="text-gray-400 text-lg">
+            Point your camera at any meal. Our AI recognizes ingredients, calculates nutrition, and helps you make healthier choices in seconds.
+          </p>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-dark-700/50 border border-gray-800 text-center">
+              <p class="text-3xl font-display font-bold text-neon-green">500+</p>
+              <p class="text-sm text-gray-400">Food Items</p>
+            </div>
+            <div class="p-4 rounded-xl bg-dark-700/50 border border-gray-800 text-center">
+              <p class="text-3xl font-display font-bold text-neon-green">98%</p>
+              <p class="text-sm text-gray-400">Accuracy</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="check" class="w-5 h-5 text-neon-green"></i>
+              <span class="text-gray-300">Automatic calorie counting</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="check" class="w-5 h-5 text-neon-green"></i>
+              <span class="text-gray-300">Macro breakdown (protein, carbs, fats)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="check" class="w-5 h-5 text-neon-green"></i>
+              <span class="text-gray-300">Healthier alternative suggestions</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="check" class="w-5 h-5 text-neon-green"></i>
+              <span class="text-gray-300">Daily diet score tracking</span>
+            </div>
+          </div>
+          
+          <button class="bg-neon-green text-dark-900 font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+            Scan Your Meal
+          </button>
+        </div>
+        
+        <!-- Image -->
+        <div class="relative reveal order-1 lg:order-2">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800 scan-overlay">
+            <img src="food-scan.jpg" alt="Food Scan" class="w-full h-auto">
+          </div>
+          
+          <!-- Nutrition Card -->
+          <div class="absolute -bottom-6 -left-6 glass rounded-2xl p-4 border border-neon-green/30">
+            <p class="text-xs text-gray-400 mb-2">Detected: Buddha Bowl</p>
+            <div class="flex items-center gap-4">
+              <div class="text-center">
+                <p class="text-lg font-bold text-neon-green">485</p>
+                <p class="text-xs text-gray-500">kcal</p>
+              </div>
+              <div class="w-px h-8 bg-gray-700"></div>
+              <div class="text-center">
+                <p class="text-lg font-bold">18g</p>
+                <p class="text-xs text-gray-500">protein</p>
+              </div>
+              <div class="w-px h-8 bg-gray-700"></div>
+              <div class="text-center">
+                <p class="text-lg font-bold">62g</p>
+                <p class="text-xs text-gray-500">carbs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Yoga Trainer Section -->
+  <section class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-neon-purple/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Image -->
+        <div class="relative reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img src="3d-yoga.jpg" alt="3D Yoga Trainer" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900/60 to-transparent"></div>
+          </div>
+          
+          <!-- Controls -->
+          <div class="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center hover:bg-neon-purple/30 transition-colors">
+                <i data-lucide="rotate-ccw" class="w-5 h-5 text-neon-purple"></i>
+              </button>
+              <button class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center hover:bg-neon-purple/30 transition-colors">
+                <i data-lucide="play" class="w-5 h-5 text-neon-purple"></i>
+              </button>
+              <button class="w-10 h-10 rounded-lg bg-neon-purple/20 flex items-center justify-center hover:bg-neon-purple/30 transition-colors">
+                <i data-lucide="rotate-cw" class="w-5 h-5 text-neon-purple"></i>
+              </button>
+            </div>
+            <span class="text-sm text-gray-400">Warrior Pose II</span>
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="space-y-6 reveal">
+          <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-purple/30 text-neon-purple text-sm">Layer 3</span>
+          
+          <h2 class="text-4xl lg:text-5xl font-display font-bold">
+            3D Yoga <span class="text-neon-purple">Trainer</span>
+          </h2>
+          
+          <p class="text-gray-400 text-lg">
+            A holographic instructor that demonstrates every pose with perfect form. Rotate, zoom, and follow along at your own pace.
+          </p>
+          
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center">
+                <i data-lucide="move-3d" class="w-6 h-6 text-neon-purple"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold">360° Rotation</h4>
+                <p class="text-sm text-gray-400">View poses from any angle</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center">
+                <i data-lucide="sliders" class="w-6 h-6 text-neon-purple"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold">Speed Control</h4>
+                <p class="text-sm text-gray-400">Slow down or speed up demonstrations</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4 p-4 rounded-xl bg-dark-700/50 border border-gray-800">
+              <div class="w-12 h-12 rounded-xl bg-neon-purple/10 flex items-center justify-center">
+                <i data-lucide="list" class="w-6 h-6 text-neon-purple"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold">500+ Poses</h4>
+                <p class="text-sm text-gray-400">From beginner to advanced asanas</p>
+              </div>
+            </div>
+          </div>
+          
+          <button class="bg-neon-purple text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
+            Start 3D Session
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Meditation Section -->
+  <section id="meditation" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-neon-pink/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div class="space-y-6 reveal order-2 lg:order-1">
+          <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-pink/30 text-neon-pink text-sm">Layer 4</span>
+          
+          <h2 class="text-4xl lg:text-5xl font-display font-bold">
+            AI <span class="text-neon-pink">Meditation</span>
+          </h2>
+          
+          <p class="text-gray-400 text-lg">
+            Personalized mindfulness sessions that adapt to your stress levels, sleep patterns, and emotional state. Find your calm with AI-guided breathing.
+          </p>
+          
+          <div class="grid grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-dark-700/50 border border-gray-800 text-center hover:border-neon-pink/50 transition-colors cursor-pointer">
+              <i data-lucide="wind" class="w-6 h-6 text-neon-pink mx-auto mb-2"></i>
+              <p class="text-sm font-medium">Breathing</p>
+              <p class="text-xs text-gray-500">5-20 min</p>
+            </div>
+            <div class="p-4 rounded-xl bg-dark-700/50 border border-gray-800 text-center hover:border-neon-pink/50 transition-colors cursor-pointer">
+              <i data-lucide="moon" class="w-6 h-6 text-neon-pink mx-auto mb-2"></i>
+              <p class="text-sm font-medium">Sleep</p>
+              <p class="text-xs text-gray-500">10-45 min</p>
+            </div>
+            <div class="p-4 rounded-xl bg-dark-700/50 border border-gray-800 text-center hover:border-neon-pink/50 transition-colors cursor-pointer">
+              <i data-lucide="cloud-rain" class="w-6 h-6 text-neon-pink mx-auto mb-2"></i>
+              <p class="text-sm font-medium">Stress</p>
+              <p class="text-xs text-gray-500">5-15 min</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-neon-pink/10 to-transparent border border-neon-pink/20">
+            <div class="w-14 h-14 rounded-full bg-neon-pink/20 flex items-center justify-center">
+              <i data-lucide="flame" class="w-7 h-7 text-neon-pink"></i>
+            </div>
+            <div>
+              <p class="font-semibold">12-Day Streak!</p>
+              <p class="text-sm text-gray-400">Keep it up for a 30-day badge</p>
+            </div>
+          </div>
+          
+          <button class="bg-neon-pink text-white font-semibold px-8 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2">
+            <i data-lucide="play" class="w-5 h-5"></i>
+            Start Session
+          </button>
+        </div>
+        
+        <!-- Image -->
+        <div class="relative reveal order-1 lg:order-2">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img src="meditation.jpg" alt="AI Meditation" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-l from-dark-900/50 to-transparent"></div>
+          </div>
+          
+          <!-- Session Timer -->
+          <div class="absolute -bottom-6 -right-6 glass rounded-2xl p-4 border border-neon-pink/30">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full bg-neon-pink/20 flex items-center justify-center">
+                <i data-lucide="clock" class="w-6 h-6 text-neon-pink"></i>
+              </div>
+              <div>
+                <p class="text-2xl font-display font-bold">10:00</p>
+                <p class="text-xs text-gray-400">Daily Goal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Health Score Section -->
+  <section id="health" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-yellow-400/5 rounded-full blur-[200px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-yellow-400/30 text-yellow-400 text-sm mb-4">Layer 5</span>
+        <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">
+          Your Daily <span class="text-yellow-400">Health Score</span>
+        </h2>
+        <p class="text-gray-400">
+          One number that tells your complete wellness story. Powered by AI analysis of your diet, exercise, meditation, and posture.
+        </p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Health Score Visual -->
+        <div class="relative reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-gray-800">
+            <img src="health-score.jpg" alt="Health Score Dashboard" class="w-full h-auto">
+          </div>
+        </div>
+        
+        <!-- Score Breakdown -->
+        <div class="space-y-6 reveal">
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-semibold flex items-center gap-2">
+                <i data-lucide="utensils" class="w-5 h-5 text-neon-green"></i>
+                Diet Quality
+              </h4>
+              <span class="text-neon-green font-bold">85/100</span>
+            </div>
+            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-neon-green rounded-full" style="width: 85%"></div>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-semibold flex items-center gap-2">
+                <i data-lucide="activity" class="w-5 h-5 text-neon-cyan"></i>
+                Yoga Completion
+              </h4>
+              <span class="text-neon-cyan font-bold">92/100</span>
+            </div>
+            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-neon-cyan rounded-full" style="width: 92%"></div>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-semibold flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-neon-pink"></i>
+                Meditation Time
+              </h4>
+              <span class="text-neon-pink font-bold">78/100</span>
+            </div>
+            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-neon-pink rounded-full" style="width: 78%"></div>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-semibold flex items-center gap-2">
+                <i data-lucide="scan-line" class="w-5 h-5 text-neon-purple"></i>
+                Posture Score
+              </h4>
+              <span class="text-neon-purple font-bold">88/100</span>
+            </div>
+            <div class="h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-neon-purple rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-yellow-400/20 to-orange-400/20 border border-yellow-400/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-full bg-yellow-400/20 flex items-center justify-center">
+                  <i data-lucide="trophy" class="w-7 h-7 text-yellow-400"></i>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-400">Overall Health Score</p>
+                  <p class="text-3xl font-display font-bold text-yellow-400">86/100</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-sm text-neon-green flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-4 h-4"></i>
+                  +5 this week
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Recommendations -->
+  <section class="relative py-24 overflow-hidden">
+    <div class="w-full px-6 lg:px-12 xl:px-20">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <span class="inline-block px-4 py-2 rounded-full bg-dark-700 border border-neon-cyan/30 text-neon-cyan text-sm mb-4">Layer 6</span>
+          <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">
+            AI <span class="gradient-text">Recommendations</span>
+          </h2>
+          <p class="text-gray-400">Personalized daily insights based on your health data.</p>
+        </div>
+        
+        <div class="space-y-4 reveal">
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-neon-green/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="leaf" class="w-5 h-5 text-neon-green"></i>
+            </div>
+            <div>
+              <p class="font-medium mb-1">Diet Insight</p>
+              <p class="text-gray-400 text-sm">Your protein intake was low today. Try adding Greek yogurt or lentils to tomorrow's meals.</p>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-neon-cyan/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="stretch-horizontal" class="w-5 h-5 text-neon-cyan"></i>
+            </div>
+            <div>
+              <p class="font-medium mb-1">Yoga Suggestion</p>
+              <p class="text-gray-400 text-sm">Your hips feel tight. Try a 10-minute hip-opening flow before bed tonight.</p>
+            </div>
+          </div>
+          
+          <div class="p-6 rounded-2xl bg-dark-700/50 border border-gray-800 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-neon-pink/20 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="brain" class="w-5 h-5 text-neon-pink"></i>
+            </div>
+            <div>
+              <p class="font-medium mb-1">Mindfulness Tip</p>
+              <p class="text-gray-400 text-sm">Stress levels elevated this afternoon. A 5-minute breathing exercise could help.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-neon-cyan/5 rounded-full blur-[150px]"></div>
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-purple/5 rounded-full blur-[150px]"></div>
+    </div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <h2 class="text-4xl lg:text-5xl font-display font-bold mb-4">
+          Choose Your <span class="gradient-text">Plan</span>
+        </h2>
+        <p class="text-gray-400">Start free. Upgrade when you're ready to transform.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <!-- Free -->
+        <div class="p-8 rounded-3xl bg-dark-700/50 border border-gray-800 reveal">
+          <h3 class="text-xl font-display font-semibold mb-2">Free</h3>
+          <p class="text-gray-400 text-sm mb-6">Perfect for beginners</p>
+          <div class="mb-6">
+            <span class="text-4xl font-display font-bold">$0</span>
+            <span class="text-gray-500">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              3 yoga sessions/week
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Basic posture scan
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              5 food scans/day
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              10-min meditation
+            </li>
+          </ul>
+          <button class="w-full py-3 rounded-full border border-gray-700 hover:border-neon-cyan hover:text-neon-cyan transition-colors">
+            Get Started
+          </button>
+        </div>
+        
+        <!-- Pro -->
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-neon-cyan/20 to-neon-purple/20 border border-neon-cyan/30 relative reveal" style="transition-delay: 0.1s;">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span class="bg-gradient-to-r from-neon-cyan to-neon-purple text-dark-900 text-sm font-semibold px-4 py-1 rounded-full">Most Popular</span>
+          </div>
+          <h3 class="text-xl font-display font-semibold mb-2">Pro</h3>
+          <p class="text-gray-400 text-sm mb-6">For serious wellness seekers</p>
+          <div class="mb-6">
+            <span class="text-4xl font-display font-bold gradient-text">$12</span>
+            <span class="text-gray-500">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Unlimited yoga sessions
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Advanced AI posture correction
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Unlimited food scans
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Full meditation library
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              3D yoga trainer
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Detailed health analytics
+            </li>
+          </ul>
+          <button class="w-full py-3 rounded-full bg-gradient-to-r from-neon-cyan to-neon-purple text-dark-900 font-semibold hover:opacity-90 transition-opacity">
+            Start Free Trial
+          </button>
+        </div>
+        
+        <!-- Premium -->
+        <div class="p-8 rounded-3xl bg-dark-700/50 border border-gray-800 reveal" style="transition-delay: 0.2s;">
+          <h3 class="text-xl font-display font-semibold mb-2">Premium</h3>
+          <p class="text-gray-400 text-sm mb-6">The complete experience</p>
+          <div class="mb-6">
+            <span class="text-4xl font-display font-bold">$29</span>
+            <span class="text-gray-500">/month</span>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Everything in Pro
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Live instructor classes
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Personal AI coach
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Nutrition planning
+            </li>
+            <li class="flex items-center gap-3 text-sm">
+              <i data-lucide="check" class="w-4 h-4 text-neon-cyan"></i>
+              Priority support
+            </li>
+          </ul>
+          <button class="w-full py-3 rounded-full border border-gray-700 hover:border-neon-purple hover:text-neon-purple transition-colors">
+            Go Premium
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 gradient-bg opacity-10"></div>
+    
+    <div class="relative z-10 w-full px-6 lg:px-12 xl:px-20">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <h2 class="text-4xl lg:text-6xl font-display font-bold mb-6">
+          Ready to Find Your <span class="gradient-text">Balance?</span>
+        </h2>
+        <p class="text-xl text-gray-400 mb-8">
+          Join 500,000+ users transforming their wellness with AI. Start your free journey today.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button class="bg-neon-green text-dark-900 font-semibold px-10 py-4 rounded-full hover:opacity-90 transition-opacity flex items-center gap-2 text-lg animate-pulse-glow">
+            <i data-lucide="download" class="w-5 h-5"></i>
+            Download Free App
+          </button>
+          <button class="px-10 py-4 rounded-full border border-gray-700 hover:border-white transition-colors flex items-center gap-2 text-lg">
+            <i data-lucide="play" class="w-5 h-5"></i>
+            Watch Demo
+          </button>
+        </div>
+        <p class="text-sm text-gray-500 mt-6">No credit card required • 14-day free trial • Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative py-16 border-t border-gray-800">
+    <div class="w-full px-6 lg:px-12 xl:px-20">
+      <div class="grid md:grid-cols-5 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-purple flex items-center justify-center">
+              <i data-lucide="activity" class="w-5 h-5 text-dark-900"></i>
+            </div>
+            <span class="text-xl font-display font-bold">AI YOGA</span>
+          </a>
+          <p class="text-gray-400 text-sm mb-6 max-w-xs">
+            AI-powered wellness platform for yoga, diet, meditation, and holistic health tracking.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-dark-700 flex items-center justify-center hover:bg-neon-cyan/20 hover:text-neon-cyan transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-dark-700 flex items-center justify-center hover:bg-neon-purple/20 hover:text-neon-purple transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-dark-700 flex items-center justify-center hover:bg-neon-pink/20 hover:text-neon-pink transition-colors">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Links -->
+        <div>
+          <h4 class="font-semibold mb-4">Product</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Features</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Pricing</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Live Classes</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Instructors</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">About</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Blog</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Careers</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Press</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Support</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Help Center</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Contact</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Privacy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-500 text-sm">© 2024 AI Yoga Health. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Privacy Policy</a>
+          <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Terms of Service</a>
+          <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('glass');
+      } else {
+        navbar.classList.remove('glass');
+      }
+    }, { passive: true });
+    
+    // Scroll reveal animation
+    const observerOptions = {
+      threshold: 0.2,
+      rootMargin: '0px 0px -10% 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Generate particles
+    const particlesContainer = document.getElementById('hero-particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 8 + 's';
+      particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "ai-yoga-health",
+  "version": "1.0.0",
+  "description": "AI-powered wellness platform for yoga, diet, meditation, and health scoring",
+  "scripts": {
+    "build": "echo 'Static site - no build needed'"
+  }
+}
